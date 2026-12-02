@@ -6982,8 +6982,12 @@
             },
             "dragon-hopper": {
                 "german-translation": {
-                    "description": "Ajoute l’allemand comme troisième langue et traduit tous les dialogues, les menus, les cartes de niveau, les noms des personnages, le menu de magie et l’aide des commandes. Fonctionne avec VB Color.",
+                    "description": "Ajoute l’allemand comme troisième langue et traduit tous les dialogues, les menus, les cartes de niveau, les noms des personnages, le menu de magie et l’aide des commandes. Fonctionne avec VB Color et le patch Rumble Pack.",
                     "name": "Traduction allemande"
+                },
+                "rumble": {
+                    "description": "Ajoute la prise en charge du Rumble Pack de RetroOnyx à Dragon Hopper. Cette première version réagit aux actions de base de Dorin.",
+                    "name": "Prise en charge du Rumble Pack"
                 }
             },
             "galactic-pinball": {
@@ -7138,6 +7142,10 @@
                 "english-translation": {
                     "description": "Une traduction anglaise très fidèle et complète. Peut être combinée avec Prise en charge des sauvegardes.",
                     "name": "Traduction anglaise"
+                },
+                "rumble": {
+                    "description": "Ajoute la prise en charge du Rumble Pack de RetroOnyx à Space Squash.",
+                    "name": "Prise en charge du Rumble Pack"
                 },
                 "save-support": {
                     "description": "Enregistre la progression et les améliorations du personnage à la fin de chaque Area, avec une option Continue dans le menu principal pour les charger, ainsi que les meilleurs scores et chaque option du Config Mode. Supprime l’attente forcée sur l’écran d’avertissement, fait ouvrir le menu principal par Start sur l’écran titre, et corrige un bug d’origine qui empêchait les meilleurs scores battus de descendre dans la liste. Effacez la sauvegarde en appuyant sur L + R + croix gauche bas + croix droite bas sur l’écran titre. Peut être combiné avec la traduction anglaise.",

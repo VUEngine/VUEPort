@@ -6982,8 +6982,12 @@
             },
             "dragon-hopper": {
                 "german-translation": {
-                    "description": "Fügt Deutsch als dritte Sprache hinzu und übersetzt alle Dialoge, Menüs, Level-Karten, Namensschilder, das Zaubermenü und die Steuerungshilfe. Funktioniert zusammen mit VB Color.",
+                    "description": "Fügt Deutsch als dritte Sprache hinzu und übersetzt alle Dialoge, Menüs, Level-Karten, Namensschilder, das Zaubermenü und die Steuerungshilfe. Funktioniert zusammen mit VB Color und dem Rumble-Pack-Patch.",
                     "name": "Deutsche Übersetzung"
+                },
+                "rumble": {
+                    "description": "Fügt Dragon Hopper Unterstützung für das Rumble Pack von RetroOnyx hinzu. Diese frühe Version reagiert auf Dorins grundlegende Aktionen.",
+                    "name": "Rumble-Pack-Unterstützung"
                 }
             },
             "galactic-pinball": {
@@ -7138,6 +7142,10 @@
                 "english-translation": {
                     "description": "Eine sehr genaue und vollständige englische Übersetzung. Kombinierbar mit Speicherunterstützung.",
                     "name": "Englische Übersetzung"
+                },
+                "rumble": {
+                    "description": "Fügt Space Squash Unterstützung für das Rumble Pack von RetroOnyx hinzu.",
+                    "name": "Rumble-Pack-Unterstützung"
                 },
                 "save-support": {
                     "description": "Speichert den Spielfortschritt und die Verbesserungen der Figur am Ende jeder Area, mit einer Option Continue im Hauptmenü zum Laden, sowie Highscores und jede Option des Config Mode. Entfernt die erzwungene Wartezeit auf dem Warnbildschirm, lässt Start auf dem Titelbildschirm das Hauptmenü öffnen und behebt einen Fehler des Originals, durch den übertroffene Highscores in der Liste nicht nach unten rückten. Lösche den Spielstand, indem du auf dem Titelbildschirm L + R + linkes Steuerkreuz unten + rechtes Steuerkreuz unten drückst. Kombinierbar mit der englischen Übersetzung.",

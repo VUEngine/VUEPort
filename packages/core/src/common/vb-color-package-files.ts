@@ -17,6 +17,16 @@ export const COLOR_PACKAGE_FILES: { readonly [path: string]: ColorPackageFile } 
         sha256: 'efe47385db0e5de05e4ece6ced91b61e8a129e86fb9b7b230c85d0beb9daedc2',
         size: 577278,
     },
+    'color-packages/blox-2.vbcpkg': {
+        file: 'blox-2-6e436f96.vbcpkg',
+        sha256: '6e436f960c0b415bfe37c58b2d32a4ed6a6295bb0649894702000f22f3d07f5e',
+        size: 118238,
+    },
+    'color-packages/blox.vbcpkg': {
+        file: 'blox-e6a6169e.vbcpkg',
+        sha256: 'e6a6169e270ed4fd496c6d2c35e9145b4643a8ea9c2c3436f80d97832893e227',
+        size: 94981,
+    },
     'color-packages/bound-high.vbcpkg': {
         file: 'bound-high-adf4bdb0.vbcpkg',
         sha256: 'adf4bdb09c1d74d926de03b0e08866358486632f4ad8a90974c831b00ce7576c',
@@ -109,6 +119,11 @@ export const COLOR_PACKAGE_FILES: { readonly [path: string]: ColorPackageFile } 
         sha256: '7b4339027b4b6b992878ed38c3ef663b9ed88dba12321d68ab8a3a0d696bf572',
         size: 1594078,
     },
+    'color-packages/simon.vbcpkg': {
+        file: 'simon-9f9c392a.vbcpkg',
+        sha256: '9f9c392a42d454d0ae7a8d9d4c1b0e57a00138abaa2c10f5ddaa710e1835733b',
+        size: 16170,
+    },
     'color-packages/space-invaders-virtual-collection.vbcpkg': {
         file: 'space-invaders-virtual-collection-9a42837c.vbcpkg',
         sha256: '9a42837cdf3ba8b000aa58ef659d0bff34bb425e66de06f488503cdaf0a313c4',
@@ -120,9 +135,9 @@ export const COLOR_PACKAGE_FILES: { readonly [path: string]: ColorPackageFile } 
         size: 278499,
     },
     'color-packages/space-squash.vbcpkg': {
-        file: 'space-squash-ac66987a.vbcpkg',
-        sha256: 'ac66987af65297fc92314fc9029fe299f0b24ebfdb51d6a2942ae40872f0b78e',
-        size: 890890,
+        file: 'space-squash-41a465d9.vbcpkg',
+        sha256: '41a465d945484c5899db1cab2de633ab5f3c4b1810067742733ac300e5a73826',
+        size: 893363,
     },
     'color-packages/teleroboxer.vbcpkg': {
         file: 'teleroboxer-c42dc15c.vbcpkg',

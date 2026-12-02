@@ -99,6 +99,48 @@ resets the score to 0 when a new game is started.',
         ],
     },
     {
+        game: 'BLOX',
+        crc32: [
+            '450feab5', // Homebrew
+        ],
+        patches: [
+            {
+                id: 'blox/vb-color',
+                sharedName: 'vbColorName',
+                fileName: 'vb-color.bps',
+                format: 'bps',
+                file: 'patches/blox/vb-color.bps',
+                package: 'color-packages/blox.vbcpkg',
+                type: 'vb-color',
+                author: 'KR155E',
+                version: 'v0.1',
+                status: 'partial',
+                descriptionIntro: 'vbColorDescriptionIntro',
+            },
+        ],
+    },
+    {
+        game: 'BLOX 2',
+        crc32: [
+            '85460a25', // Homebrew
+        ],
+        patches: [
+            {
+                id: 'blox-2/vb-color',
+                sharedName: 'vbColorName',
+                fileName: 'vb-color.bps',
+                format: 'bps',
+                file: 'patches/blox-2/vb-color.bps',
+                package: 'color-packages/blox-2.vbcpkg',
+                type: 'vb-color',
+                author: 'KR155E',
+                version: 'v0.1',
+                status: 'partial',
+                descriptionIntro: 'vbColorDescriptionIntro',
+            },
+        ],
+    },
+    {
         game: 'Bound High (Japan, USA)',
         crc32: [
             'e365ddd3', // Final
@@ -188,14 +230,26 @@ Advance). The full list of combos is on the patch\'s Planet Virtual Boy page.',
             {
                 id: 'dragon-hopper/german-translation',
                 name: 'German Translation',
-                fileName: 'german-translation-v1.0.bps',
+                fileName: 'german-translation-v1.1.bps',
                 format: 'bps',
-                file: 'patches/dragon-hopper/german-translation-v1.0.bps',
+                file: 'patches/dragon-hopper/german-translation-v1.1.bps',
                 type: 'translation',
                 author: 'KR155E',
-                version: 'v1.0',
+                version: 'v1.1',
                 description: 'Adds German as a third language, translates all dialogue, menus, \
-stage cards, name labels, the magic menu and the controller help. Works combined with VB Color.',
+stage cards, name labels, the magic menu and the controller help. Works combined with VB Color and the Rumble Pack \
+patch.',
+            },
+            {
+                id: 'dragon-hopper/rumble',
+                name: 'Rumble Pack Support',
+                fileName: 'rumble.ips',
+                format: 'ips',
+                file: 'patches/dragon-hopper/rumble.ips',
+                type: 'enhancement',
+                author: 'Srimok',
+                description: 'Adds RetroOnyx Rumble Pack support to Dragon Hopper. This early version hooks \
+Dorin\'s basic actions.',
             },
         ],
     },
@@ -921,6 +975,16 @@ that kept beaten high scores from moving down the list. Erase the save by \
 pressing L + R + Left D-Pad Down + Right D-Pad Down on the title screen. Can \
 be combined with the English Translation.',
             },
+            {
+                id: 'space-squash/rumble',
+                name: 'Rumble Pack Support',
+                fileName: 'rumble.ips',
+                format: 'ips',
+                file: 'patches/space-squash/rumble.ips',
+                type: 'enhancement',
+                author: 'Srimok',
+                description: 'Adds RetroOnyx Rumble Pack support to Space Squash.',
+            },
         ],
     },
     {
@@ -1079,6 +1143,27 @@ changes.',
                 author: 'Vague Rant',
                 description: 'Saves high scores. Erase the save by pressing L + R + Left D-Pad Down + Right \
 D-Pad Down on the title screen.',
+            },
+        ],
+    },
+    {
+        game: 'Simon',
+        crc32: [
+            '0df2fca5', // Homebrew
+        ],
+        patches: [
+            {
+                id: 'simon/vb-color',
+                sharedName: 'vbColorName',
+                fileName: 'vb-color.bps',
+                format: 'bps',
+                file: 'patches/simon/vb-color.bps',
+                package: 'color-packages/simon.vbcpkg',
+                type: 'vb-color',
+                author: 'KR155E',
+                version: 'v0.1',
+                status: 'partial',
+                descriptionIntro: 'vbColorDescriptionIntro',
             },
         ],
     },

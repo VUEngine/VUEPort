@@ -110,15 +110,14 @@ const bundled = [];
     const colors = PATCH_DATABASE.flatMap(entry => entry.patches
         .filter(patch => patch.type === 'vb-color')
         .map(patch => ({ entry, patch })));
-    // the hand-made Galactic Pinball v0.25 entry was retired: it predates the VB Color 1.0 register map
-    check('36 colorizations are offered',
+    check('39 colorizations are offered',
         colors.map(({ patch }) => patch.id).sort(),
-        ['3d-tetris/vb-color', 'bound-high/vb-color', 'dragon-hopper/vb-color', 'faceball-remastered/vb-color',
+        ['3d-tetris/vb-color', 'blox-2/vb-color', 'blox/vb-color', 'bound-high/vb-color', 'dragon-hopper/vb-color', 'faceball-remastered/vb-color',
             'galactic-pinball/vb-color', 'golf-japan/vb-color', 'golf/vb-color', 'hyper-fighting/vb-color',
             'insmouse-no-yakata/vb-color', 'jack-bros-japan/vb-color', 'jack-bros/vb-color', 'mario-clash/vb-color',
             'marios-tennis/vb-color', 'nesters-funky-bowling/vb-color', 'nikochan-battle/vb-color',
             'panic-bomber-japan/vb-color', 'panic-bomber/vb-color', 'red-alarm/vb-color', 'sd-gundam-dimension-war/vb-color',
-            'space-invaders-virtual-collection/vb-color', 'space-pinball/vb-color', 'space-squash/vb-color',
+            'simon/vb-color', 'space-invaders-virtual-collection/vb-color', 'space-pinball/vb-color', 'space-squash/vb-color',
             'teleroboxer/vb-color', 'test-chamber/vb-color', 'v-tetris/vb-color',
             'vertical-force-japan/vb-color', 'vertical-force/vb-color', 'virtual-bowling/vb-color',
             'virtual-boy-wario-land/vb-color', 'virtual-fishing/vb-color', 'virtual-lab/vb-color',

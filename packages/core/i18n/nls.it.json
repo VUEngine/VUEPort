@@ -6982,8 +6982,12 @@
             },
             "dragon-hopper": {
                 "german-translation": {
-                    "description": "Aggiunge il tedesco come terza lingua e traduce tutti i dialoghi, i menu, le schede dei livelli, i nomi dei personaggi, il menu della magia e la guida ai comandi. Funziona insieme a VB Color.",
+                    "description": "Aggiunge il tedesco come terza lingua e traduce tutti i dialoghi, i menu, le schede dei livelli, i nomi dei personaggi, il menu della magia e la guida ai comandi. Funziona insieme a VB Color e alla patch per il Rumble Pack.",
                     "name": "Traduzione tedesca"
+                },
+                "rumble": {
+                    "description": "Aggiunge il supporto per il Rumble Pack di RetroOnyx a Dragon Hopper. Questa prima versione reagisce alle azioni di base di Dorin.",
+                    "name": "Supporto Rumble Pack"
                 }
             },
             "galactic-pinball": {
@@ -7138,6 +7142,10 @@
                 "english-translation": {
                     "description": "Una traduzione inglese molto accurata e completa. Combinabile con Supporto salvataggi.",
                     "name": "Traduzione inglese"
+                },
+                "rumble": {
+                    "description": "Aggiunge il supporto per il Rumble Pack di RetroOnyx a Space Squash.",
+                    "name": "Supporto Rumble Pack"
                 },
                 "save-support": {
                     "description": "Salva i progressi e i potenziamenti del personaggio alla fine di ogni Area, con un'opzione Continue nel menu principale per caricarli, oltre ai punteggi migliori e a ogni opzione del Config Mode. Rimuove l'attesa forzata nella schermata di avvertenza, fa sì che Start nella schermata del titolo apra il menu principale e corregge un bug originale che impediva ai punteggi migliori superati di scendere nella lista. Cancella il salvataggio premendo L + R + croce sinistra giù + croce destra giù nella schermata del titolo. Combinabile con la traduzione inglese.",

@@ -6982,8 +6982,12 @@
             },
             "dragon-hopper": {
                 "german-translation": {
-                    "description": "Harmadik nyelvként hozzáadja a németet, és lefordítja az összes párbeszédet, menüt, pályakártyát, névtáblát, a varázslatmenüt és az irányítási súgót. Együtt működik a VB Colorral.",
+                    "description": "Harmadik nyelvként hozzáadja a németet, és lefordítja az összes párbeszédet, menüt, pályakártyát, névtáblát, a varázslatmenüt és az irányítási súgót. Együtt működik a VB Colorral és a Rumble Pack-javítással.",
                     "name": "Német fordítás"
+                },
+                "rumble": {
+                    "description": "RetroOnyx Rumble Pack-támogatást ad a(z) Dragon Hopper játékhoz. Ez a korai verzió Dorin alapvető mozdulataira reagál.",
+                    "name": "Rumble Pack-támogatás"
                 }
             },
             "galactic-pinball": {
@@ -7138,6 +7142,10 @@
                 "english-translation": {
                     "description": "Nagyon pontos és teljes angol fordítás. Kombinálható a „Mentéstámogatás” folttal.",
                     "name": "Angol fordítás"
+                },
+                "rumble": {
+                    "description": "RetroOnyx Rumble Pack-támogatást ad a(z) Space Squash játékhoz.",
+                    "name": "Rumble Pack-támogatás"
                 },
                 "save-support": {
                     "description": "Minden terület végén menti a játékbeli haladást és a karakterfejlesztéseket, amelyek a főmenü Continue opciójával tölthetők be, valamint a legjobb pontszámokat és a Config Mode minden beállítását. Eltávolítja a figyelmeztető képernyő kényszerű várakozását, a címképernyőn a Start gombbal a főmenü nyílik meg, és kijavít egy eredeti hibát, amely miatt a megdöntött legjobb pontszámok nem csúsztak lejjebb a listán. A mentés törléséhez nyomd meg a címképernyőn az L + R + bal iránypad le + jobb iránypad le kombinációt. Kombinálható az „Angol fordítás” folttal.",

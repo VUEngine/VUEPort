@@ -6982,8 +6982,12 @@
             },
             "dragon-hopper": {
                 "german-translation": {
-                    "description": "Adiciona o alemão como terceiro idioma e traduz todos os diálogos, menus, cartões de fase, nomes dos personagens, o menu de magia e a ajuda dos controles. Funciona junto com o VB Color.",
+                    "description": "Adiciona o alemão como terceiro idioma e traduz todos os diálogos, menus, cartões de fase, nomes dos personagens, o menu de magia e a ajuda dos controles. Funciona junto com o VB Color e com o patch do Rumble Pack.",
                     "name": "Tradução para o alemão"
+                },
+                "rumble": {
+                    "description": "Adiciona suporte ao Rumble Pack da RetroOnyx a Dragon Hopper. Esta versão inicial reage às ações básicas de Dorin.",
+                    "name": "Suporte a Rumble Pack"
                 }
             },
             "galactic-pinball": {
@@ -7138,6 +7142,10 @@
                 "english-translation": {
                     "description": "Uma tradução para o inglês muito fiel e completa. Pode ser combinada com Suporte a salvamento.",
                     "name": "Tradução para o inglês"
+                },
+                "rumble": {
+                    "description": "Adiciona suporte ao Rumble Pack da RetroOnyx a Space Squash.",
+                    "name": "Suporte a Rumble Pack"
                 },
                 "save-support": {
                     "description": "Salva o progresso do jogo e as melhorias dos personagens no fim de cada área, com uma opção Continue no menu principal para carregá-los, além dos recordes e de todas as opções do Config Mode. Remove a espera forçada na tela de aviso, faz Start na tela de título abrir o menu principal e corrige um bug original que impedia os recordes superados de descer na lista. Para apagar os dados salvos, pressione L + R + baixo no direcional esquerdo + baixo no direcional direito na tela de título. Pode ser combinado com Tradução para o inglês.",

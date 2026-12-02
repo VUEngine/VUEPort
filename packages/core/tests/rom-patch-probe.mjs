@@ -513,5 +513,65 @@ check('import and enabled state persist', {
         [...combined.slice(0x500, 0x500 + data.length)], [...data]);
 }
 
+console.log('\nAn IPS for the original after a patch that grew the ROM');
+
+// Dragon Hopper: the German translation grows the cartridge with the original at the top, the Rumble Pack IPS is made
+// for the 2 MiB original and goes after it into that image
+{
+    const original = Uint8Array.from({ length: 64 }, (_, at) => at < 48 ? at + 1 : 0); // ends in a free block
+    const translated = new Uint8Array(256);
+    translated.set(original, 192);
+    translated[192 + 9] = 0xa9; // a hook in the original
+    translated.set([0x77, 0x88], 8); // its own data far below
+    const translation = { name: 'tr', fileName: 't.bps', format: 'bps', data: createBpsPatch(original, translated), enabled: true, type: 'translation' };
+    const ips = (...records) => Uint8Array.from([...Buffer.from('PATCH'), ...records.flat(), ...Buffer.from('EOF')]);
+    const rumble = { name: 'rumble', fileName: 'r.ips', format: 'ips', enabled: true, type: 'enhancement',
+        data: ips([0, 0, 4, 0, 1, 0xc4], [0, 0, 50, 0, 3, 0xd1, 0xd2, 0xd3], [0, 0, 56, 0, 0, 0, 2, 0xee]) };
+    const result = applyRomPatches(original, [translation, rumble]);
+    check('the ROM keeps the grown size', result.length, 256);
+    check('the IPS lands in the image at the top: hook, code in the free block, a run',
+        [result[192 + 4], ...result.slice(192 + 50, 192 + 53), result[192 + 56], result[192 + 57]], [0xc4, 0xd1, 0xd2, 0xd3, 0xee, 0xee]);
+    check('the translation\'s hook and its own space stay', [result[192 + 9], result[8], result[9]], [0xa9, 0x77, 0x88]);
+    // the Rumble Pack patch reads its table through the lowest mirror: there, records go where the bytes are still
+    // the original's, not over the translation's
+    check('in the lowest mirror, records land where the original\'s bytes are', [...result.slice(50, 53), result[56], result[57]],
+        [0xd1, 0xd2, 0xd3, 0xee, 0xee]);
+    check('a record over bytes the translation changed there goes to the image only', result[4], 0);
+    const ownLow = translated.slice();
+    ownLow[51] = 0x99; // the translation's own byte where the IPS's free block mirrors
+    const kept = applyRomPatches(original, [{ ...translation, data: createBpsPatch(original, ownLow) }, rumble]);
+    check('a record partly over the translation\'s own bytes there leaves them', [kept[50], kept[51], kept[52], kept[192 + 51]],
+        [0, 0x99, 0, 0xd2]);
+    check('alone, the IPS goes to its own offsets', [...applyRomPatches(original, [rumble])].slice(48, 53), [0, 0, 0xd1, 0xd2, 0xd3]);
+    let refusal;
+    try {
+        applyRomPatches(original, [translation, { ...rumble, data: ips([0, 0, 9, 0, 1, 0xc9]) }]);
+    } catch (error) {
+        refusal = error.message;
+    }
+    check('a byte the translation changed is refused with a reason', /already changed/.test(refusal ?? ''), true);
+    check('writing the byte the translation wrote is no clash',
+        applyRomPatches(original, [translation, { ...rumble, data: ips([0, 0, 9, 0, 1, 0xa9]) }])[192 + 9], 0xa9);
+    // an IPS reaching past the original grows the ROM itself: it was made for the grown ROM and keeps its offsets
+    const past = applyRomPatches(original, [translation, { ...rumble, data: ips([0, 0, 100, 0, 1, 0x5a]) }]);
+    check('an IPS reaching past the original keeps its offsets', [past.length, past[100], past[192 + 9]], [256, 0x5a, 0xa9]);
+
+    // with the original at the bottom, the image is where the offsets are
+    const below = new Uint8Array(128).fill(0xff);
+    below.set(original, 0);
+    below[9] = 0xa9;
+    const bottom = applyRomPatches(original, [{ ...translation, data: createBpsPatch(original, below) }, rumble]);
+    check('with the original at the bottom, the IPS lands at its offsets', [bottom[4], bottom[50], bottom[9], bottom[100]], [0xc4, 0xd1, 0xa9, 0xff]);
+
+    // and a colorization over both keeps the IPS's bytes in the original
+    const colored = new Uint8Array(128);
+    colored.set(original, 64);
+    colored[64 + 20] = 0xc1;
+    const all = applyRomPatches(original, [translation, rumble,
+        { name: 'color', fileName: 'c.bps', format: 'bps', data: createBpsPatch(original, colored), enabled: true, type: 'vb-color' }]);
+    check('translation, IPS and colorization combine', [all.length, all[192 + 4], all[192 + 50], all[192 + 9], all[192 + 20], all[50]],
+        [256, 0xc4, 0xd1, 0xa9, 0xc1, 0xd1]);
+}
+
 console.log(failures === 0 ? '\nAll checks passed.' : `\n${failures} check(s) failed.`);
 process.exit(failures === 0 ? 0 : 1);

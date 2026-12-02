@@ -6982,8 +6982,12 @@
             },
             "dragon-hopper": {
                 "german-translation": {
-                    "description": "Přidává němčinu jako třetí jazyk a překládá všechny dialogy, nabídky, karty úrovní, jmenovky postav, nabídku kouzel a nápovědu k ovládání. Funguje společně s VB Color.",
+                    "description": "Přidává němčinu jako třetí jazyk a překládá všechny dialogy, nabídky, karty úrovní, jmenovky postav, nabídku kouzel a nápovědu k ovládání. Funguje společně s VB Color a s patchem pro Rumble Pack.",
                     "name": "Německý překlad"
+                },
+                "rumble": {
+                    "description": "Přidává do hry Dragon Hopper podporu Rumble Packu od RetroOnyx. Tato raná verze reaguje na Dorinovy základní akce.",
+                    "name": "Podpora Rumble Packu"
                 }
             },
             "galactic-pinball": {
@@ -7138,6 +7142,10 @@
                 "english-translation": {
                     "description": "Velmi přesný a úplný anglický překlad. Lze kombinovat s patchem „Podpora ukládání“.",
                     "name": "Anglický překlad"
+                },
+                "rumble": {
+                    "description": "Přidává do hry Space Squash podporu Rumble Packu od RetroOnyx.",
+                    "name": "Podpora Rumble Packu"
                 },
                 "save-support": {
                     "description": "Ukládá postup ve hře a vylepšení postavy na konci každé oblasti, s volbou Continue v hlavní nabídce pro jejich načtení, a také nejvyšší skóre a všechny volby Config Mode. Odstraňuje vynucenou prodlevu na varovné obrazovce, zajišťuje, aby Start na titulní obrazovce otevřel hlavní nabídku, a opravuje původní chybu, kvůli které se překonaná nejvyšší skóre neposouvala v seznamu dolů. Uložená data smažete stisknutím L + R + levý D-pad dolů + pravý D-pad dolů na titulní obrazovce. Lze kombinovat s patchem „Anglický překlad“.",

@@ -6982,8 +6982,12 @@
       },
       "dragon-hopper": {
         "german-translation": {
-          "description": "Adds German as a third language, translates all dialogue, menus, stage cards, name labels, the magic menu and the controller help. Works combined with VB Color.",
+          "description": "Adds German as a third language, translates all dialogue, menus, stage cards, name labels, the magic menu and the controller help. Works combined with VB Color and the Rumble Pack patch.",
           "name": "German Translation"
+        },
+        "rumble": {
+          "description": "Adds RetroOnyx Rumble Pack support to Dragon Hopper. This early version hooks Dorin's basic actions.",
+          "name": "Rumble Pack Support"
         }
       },
       "galactic-pinball": {
@@ -7138,6 +7142,10 @@
         "english-translation": {
           "description": "A very accurate and complete English translation. Can be combined with Save Support.",
           "name": "English Translation"
+        },
+        "rumble": {
+          "description": "Adds RetroOnyx Rumble Pack support to Space Squash.",
+          "name": "Rumble Pack Support"
         },
         "save-support": {
           "description": "Saves game progress and character upgrades at the end of each Area, with a Continue option on the main menu to load them, as well as high scores and every Config Mode option. Removes the forced delay on the warning screen, makes Start on the title screen open the main menu, and fixes an original bug that kept beaten high scores from moving down the list. Erase the save by pressing L + R + Left D-Pad Down + Right D-Pad Down on the title screen. Can be combined with the English Translation.",

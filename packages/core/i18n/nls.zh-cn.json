@@ -6982,8 +6982,12 @@
             },
             "dragon-hopper": {
                 "german-translation": {
-                    "description": "添加德语作为第三种语言，并翻译全部对话、菜单、关卡卡片、名字标签、魔法菜单和操作说明。可与 VB Color 一起使用。",
+                    "description": "添加德语作为第三种语言，并翻译全部对话、菜单、关卡卡片、名字标签、魔法菜单和操作说明。可与 VB Color 及 Rumble Pack 补丁一起使用。",
                     "name": "德语翻译"
+                },
+                "rumble": {
+                    "description": "为 Dragon Hopper 新增 RetroOnyx Rumble Pack 支持。此早期版本为多林的基本动作添加了震动。",
+                    "name": "Rumble Pack 支持"
                 }
             },
             "galactic-pinball": {
@@ -7138,6 +7142,10 @@
                 "english-translation": {
                     "description": "非常准确且完整的英文翻译。可与“存档支持”同时使用。",
                     "name": "英文翻译"
+                },
+                "rumble": {
+                    "description": "为 Space Squash 新增 RetroOnyx Rumble Pack 支持。",
+                    "name": "Rumble Pack 支持"
                 },
                 "save-support": {
                     "description": "在每个区域结束时保存游戏进度和角色强化，并可通过主菜单中的 Continue 选项读取，同时保存最高分和所有 Config Mode 选项。移除警告画面的强制等待，使标题画面按 Start 打开主菜单，并修正一个原版错误：被超越的最高分不会在列表中下移。在标题画面按 L + R + 左十字键下 + 右十字键下 可清除存档。可与“英文翻译”同时使用。",

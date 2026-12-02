@@ -94,8 +94,13 @@ function grow(source: Uint8Array, size: number): Uint8Array {
     return size <= source.length ? source : resizedCopy(source, size);
 }
 
-function applyIps(source: Uint8Array, patch: Uint8Array): Uint8Array {
-    let output: Uint8Array = source.slice();
+interface IpsRecords {
+    records: { offset: number, bytes: Uint8Array }[]; // a run is expanded to its bytes
+    size?: number; // the optional three bytes after EOF truncate or extend the target
+}
+
+function readIps(patch: Uint8Array): IpsRecords {
+    const records: IpsRecords['records'] = [];
     let cursor = 5;
     while (true) {
         requireBytes(patch, cursor, 3, 'IPS patch');
@@ -109,21 +114,60 @@ function applyIps(source: Uint8Array, patch: Uint8Array): Uint8Array {
         if (length === 0) {
             const runLength = readU16BE(patch, cursor);
             requireBytes(patch, cursor + 2, 1, 'IPS patch');
+            records.push({ offset, bytes: new Uint8Array(runLength).fill(patch[cursor + 2]) });
             cursor += 3;
-            output = grow(output, offset + runLength);
-            output.fill(patch[cursor - 1], offset, offset + runLength);
         } else {
             requireBytes(patch, cursor, length, 'IPS patch');
-            output = grow(output, offset + length);
-            output.set(patch.subarray(cursor, cursor + length), offset);
+            records.push({ offset, bytes: patch.subarray(cursor, cursor + length) });
             cursor += length;
         }
     }
-    // the optional three bytes after EOF truncate or extend the target
     if (patch.length - cursor === 3) {
-        output = resizedCopy(output, readU24BE(patch, cursor));
-    } else if (patch.length !== cursor) {
+        return { records, size: readU24BE(patch, cursor) };
+    }
+    if (patch.length !== cursor) {
         throw new RomPatchError('Invalid data after IPS EOF marker.');
+    }
+    return { records };
+}
+
+function applyIps(source: Uint8Array, patch: Uint8Array): Uint8Array {
+    const { records, size } = readIps(patch);
+    let output: Uint8Array = source.slice();
+    for (const { offset, bytes } of records) {
+        output = grow(output, offset + bytes.length);
+        output.set(bytes, offset);
+    }
+    return size === undefined ? output : resizedCopy(output, size);
+}
+
+/**
+ * Applies an IPS made against the original to a ROM an earlier patch grew. *
+ * Returns undefined for a patch this does not apply to, which then goes the ordinary way.
+ */
+function applyIpsToImage(original: Uint8Array, rom: Uint8Array, patch: Uint8Array): Uint8Array | undefined {
+    if (rom.length <= original.length || detectRomPatchFormat(patch) !== 'ips') {
+        return undefined;
+    }
+    const { records, size } = readIps(patch);
+    if (size !== undefined || records.some(({ offset, bytes }) => offset + bytes.length > original.length)) {
+        return undefined;
+    }
+    const image = imageAtBottom(original, rom) ? 0 : rom.length - original.length;
+    const output = rom.slice();
+    for (const { offset, bytes } of records) {
+        const low = image > 0 && output.subarray(offset, offset + bytes.length)
+            .every((byte, k) => byte === original[offset + k]);
+        for (let k = 0; k < bytes.length; k += 1) {
+            const at = image + offset + k;
+            if (output[at] !== original[offset + k] && output[at] !== bytes[k]) {
+                throw new RomPatchError('An IPS patch made for the original ROM changes bytes another patch has already changed.');
+            }
+            output[at] = bytes[k];
+        }
+        if (low) {
+            output.set(bytes, offset);
+        }
     }
     return output;
 }
@@ -402,12 +446,13 @@ export function applyRomPatch(source: Uint8Array, patch: Uint8Array): Uint8Array
     }
 }
 
-// applies enabled patches in list order, each one to the prior result
+// applies enabled patches in list order, each one to the prior result (an IPS for the original into a grown ROM's
+// image of it, see applyIpsToImage)
 export function applyRomPatches(source: Uint8Array, patches: readonly RomPatch[]): Uint8Array {
     const enabled = patches.filter(patch => patch.enabled);
     const patched = enabled
         .filter(patch => !isColorPatch(patch))
-        .reduce((rom, patch) => applyRomPatch(rom, patch.data), source.slice());
+        .reduce((rom, patch) => applyIpsToImage(source, rom, patch.data) ?? applyRomPatch(rom, patch.data), source.slice());
     return enabled
         .filter(isColorPatch)
         .reduce((rom, patch) => overlayRomPatch(source, rom, patch.data), patched);

@@ -6982,8 +6982,12 @@
             },
             "dragon-hopper": {
                 "german-translation": {
-                    "description": "Dodaje niemiecki jako trzeci język i tłumaczy wszystkie dialogi, menu, karty etapów, nazwy postaci, menu magii i opis sterowania. Działa razem z VB Color.",
+                    "description": "Dodaje niemiecki jako trzeci język i tłumaczy wszystkie dialogi, menu, karty etapów, nazwy postaci, menu magii i opis sterowania. Działa razem z VB Color i z patchem Rumble Pack.",
                     "name": "Tłumaczenie niemieckie"
+                },
+                "rumble": {
+                    "description": "Dodaje do gry Dragon Hopper obsługę Rumble Packa od RetroOnyx. Ta wczesna wersja reaguje na podstawowe akcje Dorina.",
+                    "name": "Obsługa Rumble Packa"
                 }
             },
             "galactic-pinball": {
@@ -7138,6 +7142,10 @@
                 "english-translation": {
                     "description": "Bardzo dokładne i kompletne tłumaczenie angielskie. Można łączyć z łatką „Obsługa zapisu”.",
                     "name": "Tłumaczenie angielskie"
+                },
+                "rumble": {
+                    "description": "Dodaje do gry Space Squash obsługę Rumble Packa od RetroOnyx.",
+                    "name": "Obsługa Rumble Packa"
                 },
                 "save-support": {
                     "description": "Zapisuje postęp w grze i ulepszenia postaci na końcu każdego obszaru, z opcją Continue w menu głównym do ich wczytania, a także najlepsze wyniki i każdą opcję Config Mode. Usuwa wymuszone opóźnienie na ekranie ostrzeżenia, sprawia, że Start na ekranie tytułowym otwiera menu główne, i naprawia oryginalny błąd, przez który pobite najlepsze wyniki nie przesuwały się w dół listy. Aby skasować zapis, naciśnij na ekranie tytułowym L + R + lewy D-pad w dół + prawy D-pad w dół. Można łączyć z łatką „Tłumaczenie angielskie”.",

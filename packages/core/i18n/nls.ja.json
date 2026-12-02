@@ -6982,8 +6982,12 @@
             },
             "dragon-hopper": {
                 "german-translation": {
-                    "description": "第3の言語としてドイツ語を追加し、すべての会話、メニュー、ステージカード、名前表示、魔法メニュー、操作説明を翻訳します。VB Color と併用できます。",
+                    "description": "第3の言語としてドイツ語を追加し、すべての会話、メニュー、ステージカード、名前表示、魔法メニュー、操作説明を翻訳します。VB Color および Rumble Pack パッチと併用できます。",
                     "name": "ドイツ語翻訳"
+                },
+                "rumble": {
+                    "description": "Dragon Hopper に RetroOnyx Rumble Pack 対応を追加します。この初期バージョンでは、ドリンの基本的なアクションに振動が付きます。",
+                    "name": "Rumble Pack 対応"
                 }
             },
             "galactic-pinball": {
@@ -7138,6 +7142,10 @@
                 "english-translation": {
                     "description": "非常に正確で完全な英語翻訳です。「セーブ対応」と併用できます。",
                     "name": "英語翻訳"
+                },
+                "rumble": {
+                    "description": "Space Squash に RetroOnyx Rumble Pack 対応を追加します。",
+                    "name": "Rumble Pack 対応"
                 },
                 "save-support": {
                     "description": "各エリアの終了時にゲームの進行状況とキャラクターの強化をセーブし、メインメニューの Continue でそれを読み込めます。ハイスコアと Config Mode のすべての設定もセーブします。警告画面での強制的な待ち時間を削除し、タイトル画面で Start を押すとメインメニューが開くようにし、抜かれたハイスコアがリストの下へ移動しないオリジナルのバグを修正します。タイトル画面で L + R + 左十字キー下 + 右十字キー下 を押すとセーブを消去できます。「英語翻訳」と併用できます。",

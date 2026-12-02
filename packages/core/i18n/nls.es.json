@@ -6982,8 +6982,12 @@
             },
             "dragon-hopper": {
                 "german-translation": {
-                    "description": "Añade el alemán como tercer idioma y traduce todos los diálogos, los menús, las tarjetas de nivel, los nombres de los personajes, el menú de magia y la ayuda de controles. Funciona junto con VB Color.",
+                    "description": "Añade el alemán como tercer idioma y traduce todos los diálogos, los menús, las tarjetas de nivel, los nombres de los personajes, el menú de magia y la ayuda de controles. Funciona junto con VB Color y el parche del Rumble Pack.",
                     "name": "Traducción al alemán"
+                },
+                "rumble": {
+                    "description": "Añade compatibilidad con el Rumble Pack de RetroOnyx a Dragon Hopper. Esta versión temprana reacciona a las acciones básicas de Dorin.",
+                    "name": "Compatibilidad con Rumble Pack"
                 }
             },
             "galactic-pinball": {
@@ -7138,6 +7142,10 @@
                 "english-translation": {
                     "description": "Una traducción al inglés muy fiel y completa. Se puede combinar con Compatibilidad con guardado.",
                     "name": "Traducción al inglés"
+                },
+                "rumble": {
+                    "description": "Añade compatibilidad con el Rumble Pack de RetroOnyx a Space Squash.",
+                    "name": "Compatibilidad con Rumble Pack"
                 },
                 "save-support": {
                     "description": "Guarda el progreso de la partida y las mejoras de los personajes al final de cada área, con una opción Continue en el menú principal para cargarlos, además de las puntuaciones máximas y todas las opciones de Config Mode. Elimina la espera forzada de la pantalla de advertencia, hace que Start en la pantalla de título abra el menú principal y corrige un error original que impedía que las puntuaciones máximas superadas bajaran en la lista. Para borrar los datos guardados, pulsa L + R + abajo en la cruceta izquierda + abajo en la cruceta derecha en la pantalla de título. Se puede combinar con Traducción al inglés.",
