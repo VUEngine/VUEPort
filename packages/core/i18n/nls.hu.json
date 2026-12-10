@@ -7088,6 +7088,10 @@
                 "multiplayer": {
                     "description": "Visszaállít három többjátékos módot, amelyek a megjelent játékban le voltak tiltva, és részben befejezetlenek: P1 vs P2, P1/COM vs P2/COM, valamint P1/P2 vs COM/COM, amely hibás.",
                     "name": "Többjátékos mód"
+                },
+                "rumble": {
+                    "description": "RetroOnyx Rumble Pack-támogatást ad a(z) Mario's Tennis játékhoz. Nem kombinálható a Többjátékos mód patch-csel.",
+                    "name": "Rumble Pack-támogatás"
                 }
             },
             "nesters-funky-bowling": {

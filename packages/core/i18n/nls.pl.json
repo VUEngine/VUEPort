@@ -7088,6 +7088,10 @@
                 "multiplayer": {
                     "description": "Przywraca trzy tryby wieloosobowe, które w wydanej grze były wyłączone i częściowo niedokończone: P1 vs P2, P1/COM vs P2/COM oraz P1/P2 vs COM/COM, który zawiera błędy.",
                     "name": "Tryb wieloosobowy"
+                },
+                "rumble": {
+                    "description": "Dodaje do gry Mario's Tennis obsługę Rumble Packa od RetroOnyx. Nie można łączyć z Trybem wieloosobowym.",
+                    "name": "Obsługa Rumble Packa"
                 }
             },
             "nesters-funky-bowling": {

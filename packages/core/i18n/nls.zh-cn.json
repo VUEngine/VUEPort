@@ -7088,6 +7088,10 @@
                 "multiplayer": {
                     "description": "恢复在发售版中被禁用且部分未完成的三种多人模式：P1 vs P2、P1/COM vs P2/COM，以及存在错误的 P1/P2 vs COM/COM。",
                     "name": "多人游戏"
+                },
+                "rumble": {
+                    "description": "为 Mario's Tennis 新增 RetroOnyx Rumble Pack 支持。不能与“多人游戏”同时使用。",
+                    "name": "Rumble Pack 支持"
                 }
             },
             "nesters-funky-bowling": {

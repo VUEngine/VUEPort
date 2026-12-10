@@ -7088,6 +7088,10 @@
                 "multiplayer": {
                     "description": "Ripristina tre modalità multigiocatore che nel gioco pubblicato erano disattivate, e in parte incomplete: P1 vs P2, P1/COM vs P2/COM e P1/P2 vs COM/COM, che ha dei bug.",
                     "name": "Multigiocatore"
+                },
+                "rumble": {
+                    "description": "Aggiunge il supporto per il Rumble Pack di RetroOnyx a Mario's Tennis. Non combinabile con Multigiocatore.",
+                    "name": "Supporto Rumble Pack"
                 }
             },
             "nesters-funky-bowling": {

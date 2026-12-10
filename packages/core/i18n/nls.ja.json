@@ -7088,6 +7088,10 @@
                 "multiplayer": {
                     "description": "発売版で無効化され、一部未完成だった 3 つのマルチプレイモードを復元します：P1 vs P2、P1/COM vs P2/COM、そしてバグのある P1/P2 vs COM/COM です。",
                     "name": "マルチプレイ"
+                },
+                "rumble": {
+                    "description": "Mario's Tennis に RetroOnyx Rumble Pack 対応を追加します。「マルチプレイ」とは併用できません。",
+                    "name": "Rumble Pack 対応"
                 }
             },
             "nesters-funky-bowling": {

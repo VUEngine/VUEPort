@@ -685,6 +685,17 @@ run is on both triggers.',
 the released game: P1 vs P2, P1/COM vs P2/COM, and P1/P2 vs COM/COM, which is \
 buggy.',
             },
+            {
+                id: 'marios-tennis/rumble',
+                name: 'Rumble Pack Support',
+                fileName: 'rumble.ips',
+                format: 'ips',
+                file: 'patches/marios-tennis/rumble.ips',
+                type: 'enhancement',
+                author: 'Srimok',
+                description: 'Adds RetroOnyx Rumble Pack support to Mario\'s Tennis. Cannot be combined with \
+Multiplayer.',
+            },
         ],
     },
     {
