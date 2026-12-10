@@ -1,8 +1,9 @@
 import { readFileSync, writeFileSync } from 'fs';
-import { openMachine, readCoreWasm } from '../node';
+import { readCoreWasm } from '../node';
 import { VbMachine } from 'vueport-core/lib/probe/vb-machine';
 import { VbSymbols } from 'vueport-core/lib/probe/vb-symbols';
-import { CliHost, CliOptions, COMMANDS_HELP, last, parseArguments, runCommand } from 'vueport-core/lib/probe/cli/commands';
+import { COMMANDS_HELP, last, parseArguments, runCommand } from 'vueport-core/lib/probe/cli/commands';
+import { hardwareOf, MACHINE_OPTIONS_HELP, romCliHost } from 'vueport-core/lib/probe/cli/rom-host';
 import { serve, SERVE_HELP, VbProbeServer } from './vbprobe-serve';
 
 const HELP = `vbprobe — a Virtual Boy without a UI, for scripts and AI agents
@@ -10,50 +11,23 @@ const HELP = `vbprobe — a Virtual Boy without a UI, for scripts and AI agents
 usage: vbprobe <command> <rom.vb> [arguments] [options]
 
 ${COMMANDS_HELP}
-machine
-  --elf <file>              the build's .elf, for names and source lines
-  --sram <file>             Game Pak RAM to start with
-  --hardware <vb|vbc|auto>  console model (default auto, from the ROM header)
-  --essound                 the cartridge has ESSound: its init is answered
-                            with a Game Pak interrupt, as the app does
-
+${MACHINE_OPTIONS_HELP}
 ${SERVE_HELP}
 the running app
   The same commands run on the game being played, by the VUEPort desktop app
-  itself: VUEPort --probe-cli <command>. See packages/probe/PROBE.md.
+  itself: VUEPort --probe-cli <command>. Without the app's window, as this does:
+  VUEPort --headless <command> <rom.vb>. See packages/probe/PROBE.md.
 `;
 
 // the terminal's host: the ROM named on the command line, and real files
-const NODE_HOST: CliHost = {
+const NODE_HOST = romCliHost({
     help: HELP,
-    async open(options, positional): Promise<{ vb: VbMachine, rest: string[] }> {
-        const [rom, ...rest] = positional;
-        if (rom === undefined) {
-            throw new Error('This needs a ROM: vbprobe <command> <rom.vb> ….');
-        }
-        if (last(options, 'fork') !== undefined) {
-            throw new Error('--fork is for a fork that stays: in vbprobe serve, or in the running app (VUEPort --probe-cli … --fork <name>).');
-        }
-        const vb = await openMachine({
-            rom,
-            elf: last(options, 'elf'),
-            sram: last(options, 'sram'),
-            hardware: hardwareOf(options),
-            esSound: options.flags.has('essound'),
-        });
-        return { vb, rest };
-    },
+    usage: 'vbprobe',
+    forkHint: 'in vbprobe serve, or in the running app (VUEPort --probe-cli … --fork <name>)',
+    core: readCoreWasm,
     read: path => readFileSync(path),
     write: (path, bytes) => writeFileSync(path, bytes),
-};
-
-function hardwareOf(options: CliOptions): 'vb' | 'vbc' | 'auto' {
-    const hardware = last(options, 'hardware') ?? 'auto';
-    if (!['vb', 'vbc', 'auto'].includes(hardware)) {
-        throw new Error('--hardware is vb, vbc or auto.');
-    }
-    return hardware as 'vb' | 'vbc' | 'auto';
-}
+});
 
 // vbprobe serve <rom.vb>: files are read once, and a machine is made from them for each request that wants one
 function startServer(args: string[]): Promise<number> {

@@ -316,6 +316,34 @@ const workletOptions = {
     entryPoints: { 'vb-audio-worklet': require.resolve('vueport-core/lib/worker/vb-audio-worklet.js') },
 };
 
+// the page of the desktop app's hidden window for `VUEPort --headless` (headless.rs): the probe's commands and nothing of
+// the application, so it starts quickly. One script, as nothing in it is worth splitting off
+function headlessOptions({ wasmName }) {
+    return {
+        ...shared,
+        plugins: [coreFromSourcePlugin(), phosphorWeightsPlugin()],
+        entryNames: dev ? '[name]' : '[name]-[hash]',
+        format: 'iife',
+        entryPoints: { headless: path.join(__dirname, 'src', 'headless.ts') },
+        platform: 'browser',
+        define: {
+            VUEPORT_WASM_URL: JSON.stringify(`./${wasmName}`),
+            VUEPORT_VERSION: JSON.stringify(version),
+        },
+    };
+}
+
+async function writeHeadlessHtml(js) {
+    await writeFile(path.join(outdir, 'headless.html'), [
+        '<!doctype html>',
+        '<html lang="en">',
+        '<head><meta charset="utf-8"><title>VUEPort</title></head>',
+        `<body><script src="./${js}"></script></body>`,
+        '</html>',
+        '',
+    ].join('\n'));
+}
+
 // needs the other two to have names first
 function appOptions({ workerName, workletName, wasmName, probeWorkerName, colorWorkerName }) {
     return {
@@ -367,12 +395,14 @@ if (dev) {
         esbuild.context(probeWorkerOptions),
         esbuild.context(colorWorkerOptions),
         esbuild.context(workletOptions),
+        esbuild.context(headlessOptions({ wasmName })),
     ]);
     await writeHtml({
         css: 'bundle.css',
         js: 'bundle.js',
         locales,
     });
+    await writeHeadlessHtml('headless.js');
     await Promise.all(contexts.map(context => context.watch()));
 
     // watches the copied assets, which esbuild doesn't as they're fetched by URL (a colorization added mid-session used
@@ -413,19 +443,22 @@ if (dev) {
 
     const { wasmName, locales } = await copyAssets();
 
-    const [worker, worklet, probeWorker, colorWorker] = await Promise.all([
+    const [worker, worklet, probeWorker, colorWorker, headless] = await Promise.all([
         esbuild.build(workerOptions),
         esbuild.build(workletOptions),
         esbuild.build(probeWorkerOptions),
         esbuild.build(colorWorkerOptions),
+        esbuild.build(headlessOptions({ wasmName })),
     ]);
     const workerName = named(outputsOf(worker), 'vb-worker.js');
     const workletName = named(outputsOf(worklet), 'vb-audio-worklet.js');
     const probeWorkerName = named(outputsOf(probeWorker), 'probe-worker.js');
     const colorWorkerName = named(outputsOf(colorWorker), 'vb-color-worker.js');
-    if (!workerName || !workletName || !probeWorkerName || !colorWorkerName) {
+    const headlessName = named(outputsOf(headless), 'headless.js');
+    if (!workerName || !workletName || !probeWorkerName || !colorWorkerName || !headlessName) {
         throw new Error('A worker or the worklet did not produce the file it was asked for.');
     }
+    await writeHeadlessHtml(headlessName);
 
     const app = await esbuild.build(appOptions({ workerName, workletName, wasmName, probeWorkerName, colorWorkerName }));
     const appOutputs = outputsOf(app);

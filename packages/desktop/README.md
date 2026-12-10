@@ -71,9 +71,12 @@ VUEPort --continue                           # the last game, where it was left
 | `--hardcore`, `--softcore` | RetroAchievements hardcore on or off, the last one counts |
 | `--linked` | invite a second player as soon as a game runs |
 | `--probe` | let tools connect, see the [probe README](../probe/README.md) |
+| `--headless <command> <rom> …` | a `vbprobe` command on a ROM file, without a window; see [PROBE.md](../probe/PROBE.md) |
 | `--help`, `--version` | print and exit |
 
 Options apply to that run only and change no setting. Arguments that are neither a flag nor an existing file are ignored. On macOS, options only reach a freshly started app (`open -a VUEPort --args --fullscreen`). Parsed in `src-tauri/src/launch.rs`.
+
+`--headless` starts none of the application: `src-tauri/src/headless.rs` opens one hidden window on `headless.html` (`packages/web/src/headless.ts`), hands it the command line with the files it names, and prints, writes and exits with what comes back. Background throttling is off for that window, as WebKit would otherwise suspend the page within seconds; macOS honours that from 14 on.
 
 ### File Associations
 

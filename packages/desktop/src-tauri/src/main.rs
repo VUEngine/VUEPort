@@ -5,6 +5,7 @@ mod config;
 mod external;
 mod fullscreen;
 mod gamepad;
+mod headless;
 mod lan_share;
 mod launch;
 mod library;
@@ -62,6 +63,13 @@ fn main() {
     }
 
     let context = tauri::generate_context!();
+
+    // --headless is an application of its own, with a hidden window and none of the rest; it never returns. Before
+    // launch::client_main, which would answer a command's own --help with the app's
+    if let Some(args) = headless::requested() {
+        headless::run(context, args);
+    }
+
     if let Some(code) = launch::client_main(&context.package_info().version.to_string()) {
         std::process::exit(code);
     }

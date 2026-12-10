@@ -15,6 +15,20 @@ VUEPort --probe-cli help         # every command, from a second shell
 in **Settings → Tools → Let tools connect**, which also has instructions with
 this installation's path, ready to paste into an agent's conversation.
 
+Without a game being played, and without a window, `--headless` runs a command
+on a ROM file, in a script or a CI pipeline:
+
+```sh
+VUEPort --headless help
+VUEPort --headless run game.vb --frames 600 --keys 300-305:STA --shot 600:title.png --state-out title.vess
+VUEPort --headless regs game.vb --state-in title.vess
+```
+
+It takes the same commands and options as `vbprobe` (see
+[README.md](README.md)), and calls chain through save state files the same way.
+Each call starts a hidden webview, which costs about half a second. On Linux
+that webview still needs a display: on a server, `xvfb-run VUEPort --headless …`.
+
 Where the binary is:
 
 | | |
@@ -317,5 +331,6 @@ row, 384 by 224:
 | | 27 | a world palette offset was added to it |
 | | 0-31 | for a write: the PC of the instruction |
  `vbprobe` (`packages/probe`) is the same set of commands as a
-Node program for ROM files, without the app; VUEngine Studio offers them to
-its agents as the tool `emulator`.
+Node program for ROM files, without the app; `VUEPort --headless` is the same
+again, in the app. VUEngine Studio offers them to its agents as the tool
+`emulator`.

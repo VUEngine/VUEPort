@@ -114,6 +114,17 @@ The running game can only be looked at, paused, saved and loaded, so the player 
 
 Underneath, it's one JSON object per line over a port on 127.0.0.1, with port and token in `~/.vueport/probe.json`. `VUEPort --probe-call '{"method":"registers"}'` sends a raw request. See [PROBE.md](PROBE.md) for scripting thousands of them.
 
+## Without Node
+
+The app also runs the command line on a ROM file, without a window and without a game being played: `VUEPort --headless` takes what `vbprobe` takes, and is in every VUEPort download. `serve` is `vbprobe`'s alone.
+
+```sh
+VUEPort --headless run game.vb --frames 600 --keys 300-305:STA --shot 600:title.png --state-out title.vess
+VUEPort --headless peek game.vb --state-in title.vess 0x05000000:64
+```
+
+Each call starts a hidden webview, about half a second on top. On Linux that webview needs a display, `xvfb-run` on a server.
+
 ## Library
 
 ```js

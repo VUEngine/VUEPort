@@ -366,43 +366,60 @@ pub(crate) fn attach_to_console() {
 // sent with the files it names, and the files that come back written where it said
 fn client_cli(args: Vec<String>) -> Result<i32, String> {
     let (args, file) = take_option(args, "--probe-file");
-    let mut inputs = serde_json::Map::new();
-    for arg in &args {
-        let value = value_of(arg);
-        let path = std::path::Path::new(&value);
-        if let Ok(meta) = fs::metadata(path) {
-            if meta.is_file() && meta.len() <= MAX_INPUT {
-                let bytes = fs::read(path).map_err(|error| format!("{value}: {error}"))?;
-                inputs.insert(value.clone(), Value::String(base64_encode(&bytes)));
-            }
-        }
-    }
+    let inputs = read_inputs(&args, MAX_INPUT)?;
     let answer = client_request(file, "cli", serde_json::json!({ "args": args, "inputs": inputs }))?;
     if let Some(error) = answer.get("error").and_then(Value::as_str) {
         return Err(error.to_string());
     }
     let result = answer.get("result").cloned().unwrap_or(Value::Null);
     if let Some(outputs) = result.get("outputs").and_then(Value::as_object) {
-        let allowed: Vec<PathBuf> = args.iter().map(|arg| absolute(&value_of(arg))).collect();
-        for (path, content) in outputs {
-            let target = absolute(path);
-            if !allowed.iter().any(|named| target.starts_with(named)) {
-                return Err(format!("VUEPort sent back {path}, which the command line did not ask for."));
+        write_outputs(&args, outputs)?;
+    }
+    print_text(result.get("text").and_then(Value::as_str).unwrap_or_default());
+    Ok(result.get("code").and_then(Value::as_i64).unwrap_or(0) as i32)
+}
+
+// every file a command line names, as base64 by the name it was given, for a command that runs where there are no
+// files. Arguments that are no file are left alone, and so are files over `limit`; a command needing one says so
+pub(crate) fn read_inputs(args: &[String], limit: u64) -> Result<serde_json::Map<String, Value>, String> {
+    let mut inputs = serde_json::Map::new();
+    for arg in args {
+        let value = value_of(arg);
+        let path = std::path::Path::new(&value);
+        if let Ok(meta) = fs::metadata(path) {
+            if meta.is_file() && meta.len() <= limit {
+                let bytes = fs::read(path).map_err(|error| format!("{value}: {error}"))?;
+                inputs.insert(value.clone(), Value::String(base64_encode(&bytes)));
             }
-            let bytes = base64_decode(content.as_str().unwrap_or_default())?;
-            if let Some(parent) = target.parent() {
-                fs::create_dir_all(parent).map_err(|error| format!("{path}: {error}"))?;
-            }
-            fs::write(&target, bytes).map_err(|error| format!("{path}: {error}"))?;
         }
     }
-    let text = result.get("text").and_then(Value::as_str).unwrap_or_default();
+    Ok(inputs)
+}
+
+// the files a command wrote, from base64, and only where the command line named them, so a page cannot write
+// anywhere else on the disk
+pub(crate) fn write_outputs(args: &[String], outputs: &serde_json::Map<String, Value>) -> Result<(), String> {
+    let allowed: Vec<PathBuf> = args.iter().map(|arg| absolute(&value_of(arg))).collect();
+    for (path, content) in outputs {
+        let target = absolute(path);
+        if !allowed.iter().any(|named| target.starts_with(named)) {
+            return Err(format!("VUEPort sent back {path}, which the command line did not ask for."));
+        }
+        let bytes = base64_decode(content.as_str().unwrap_or_default())?;
+        if let Some(parent) = target.parent() {
+            fs::create_dir_all(parent).map_err(|error| format!("{path}: {error}"))?;
+        }
+        fs::write(&target, bytes).map_err(|error| format!("{path}: {error}"))?;
+    }
+    Ok(())
+}
+
+pub(crate) fn print_text(text: &str) {
     if text.ends_with('\n') {
         print!("{text}");
     } else {
         println!("{text}");
     }
-    Ok(result.get("code").and_then(Value::as_i64).unwrap_or(0) as i32)
 }
 
 // one JSON request from the argument or standard input, the answer printed as it came, for a tool that would rather

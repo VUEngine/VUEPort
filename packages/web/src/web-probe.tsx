@@ -7,8 +7,8 @@ import {
     onDidChangeProbeSettings, onDidChangeProbeStatus, probeForced, probeSetting, probeStatus, setProbeEnabled,
 } from './web-probe-settings';
 
-// English whatever the UI language, as it is for the agent; the rest is in --probe-cli help, which the agent is told to
-// read first
+// English whatever the UI language, as it is for the agent; the rest is in --probe-cli help and --headless help, which
+// the agent is told to read first
 function agentInstructions(binary: string, windows: boolean): string {
     const quoted = /\s/.test(binary) ? `"${binary}"` : binary;
     return [
@@ -23,6 +23,13 @@ function agentInstructions(binary: string, windows: boolean): string {
         + 'folder. The build\'s .elf beside the ROM gives names, fields and source lines.',
         '',
         `To start VUEPort ready for tools: ${quoted} --probe <game.vb>`,
+        '',
+        'For a ROM file rather than the game being played, the same commands run without a window, and without '
+        + 'VUEPort having to be open: put the ROM after the command, and chain calls through save states with '
+        + '--state-out and --state-in.',
+        '',
+        `  ${quoted} --headless help`,
+        `  ${quoted} --headless run <game.vb> --frames 600 --state-out a.vess`,
         // a GUI program on Windows: piped, as an agent's shell does, it prints and returns normally; typed into a
         // console, the shell neither waits for it nor keeps its exit code (see attach_to_console)
         ...windows ? [

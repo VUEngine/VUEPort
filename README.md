@@ -70,7 +70,7 @@ VUEPort is built right into [VUEngine Studio](https://www.vuengine.dev), with de
 
 ### Headless Mode
 
-`vbprobe` and `VUEPort --probe-cli` let scripts, CI pipelines and AI agents run, inspect and fork the machine. See [packages/probe/PROBE.md](packages/probe/PROBE.md).
+`VUEPort --headless` lets scripts, automated tests, CI pipelines and AI agents run and inspect programs without spawning a window. See [packages/probe/PROBE.md](packages/probe/PROBE.md).
 
 ### Automatic Updates
 

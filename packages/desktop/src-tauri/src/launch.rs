@@ -62,13 +62,15 @@ Options:
   --linked            invite a second player as soon as a game runs
   --probe             let tools connect for this run (Probe mode)
   --probe-cli <cmd>   send a command to the running VUEPort and print the answer
+  --headless <cmd>    run a probe command on a ROM without a window, like vbprobe
+                      (--headless help lists them)
   --help, -h          show this help
   --version           show the version
 
 The options apply to this run only; no setting is changed.";
 
-// --help and --version, answered on the console instead of starting. Run first in main, after the probe client;
-// None for every ordinary start.
+// --help and --version, answered on the console instead of starting. Run first in main, after the probe client and
+// --headless; None for every ordinary start.
 pub fn client_main(version: &str) -> Option<i32> {
     let answer = std::env::args().skip(1).find_map(|argument| match argument.as_str() {
         "--help" | "-h" => Some(USAGE.to_string()),
