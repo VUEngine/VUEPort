@@ -7819,6 +7819,7 @@
             "title": "Udostępnienia w sieci"
         },
         "state": {
+            "audioOutputBack": "Dźwięk powrócił.",
             "cancel": "Anuluj",
             "clickToPlay": "Kliknij, aby grać",
             "close": "Zamknij",
@@ -7831,6 +7832,7 @@
             "lowPower": "Słaba bateria",
             "mute": "Wycisz",
             "muted": "Wyciszono",
+            "noAudioOutput": "Nie udało się otworzyć wyjścia audio, więc gra działa bez dźwięku. Dźwięk powróci, gdy wyjście audio znów zacznie działać.",
             "none": "Ta gra nie ma zapisu stanu do wczytania.",
             "pause": "Pauza",
             "paused": "Wstrzymano",

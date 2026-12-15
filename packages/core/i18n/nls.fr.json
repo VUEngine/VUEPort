@@ -7819,6 +7819,7 @@
             "title": "Partages réseau"
         },
         "state": {
+            "audioOutputBack": "Le son est de retour.",
             "cancel": "Annuler",
             "clickToPlay": "Cliquez pour jouer",
             "close": "Fermer",
@@ -7831,6 +7832,7 @@
             "lowPower": "Batterie faible",
             "mute": "Couper le son",
             "muted": "Son coupé",
+            "noAudioOutput": "La sortie audio n'a pas pu être ouverte, le jeu tourne donc sans son. Le son reviendra dès qu'une sortie audio fonctionnera à nouveau.",
             "none": "Ce jeu n’a aucune sauvegarde d’état à charger.",
             "pause": "Pause",
             "paused": "En pause",

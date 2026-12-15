@@ -1,6 +1,6 @@
 {
   "name": "vueport-server",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A small PHP proxy to access Planet VB and RetroAchievements APIs in the web version",
   "license": "MIT",
   "author": "KR155E <c.radke@posteo.de>",

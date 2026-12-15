@@ -1,6 +1,6 @@
 {
   "name": "vueport-probe",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "vbprobe: the VUEPort probe on the command line, for ROM files without the app",
   "license": "MIT",
   "author": "KR155E <c.radke@posteo.de>",
@@ -16,7 +16,7 @@
     "PROBE.md"
   ],
   "dependencies": {
-    "vueport-core": "1.0.0"
+    "vueport-core": "1.0.1"
   },
   "scripts": {
     "build": "tsc -b",

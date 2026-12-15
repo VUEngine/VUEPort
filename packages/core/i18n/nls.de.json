@@ -7819,6 +7819,7 @@
             "title": "Netzwerk-Freigaben"
         },
         "state": {
+            "audioOutputBack": "Der Ton ist wieder da.",
             "cancel": "Abbrechen",
             "clickToPlay": "Zum Spielen klicken",
             "close": "Schließen",
@@ -7831,6 +7832,7 @@
             "lowPower": "Schwache Batterie",
             "mute": "Stummschalten",
             "muted": "Stumm",
+            "noAudioOutput": "Die Audioausgabe konnte nicht geöffnet werden, daher läuft das Spiel ohne Ton. Der Ton kehrt zurück, sobald eine Audioausgabe wieder funktioniert.",
             "none": "Dieses Spiel hat keinen Speicherstand zum Laden.",
             "pause": "Pause",
             "paused": "Pausiert",

@@ -282,6 +282,18 @@ class Worker {
   // sample buffers currently held by us rather than by the audio worklet
   protected readonly audioQueue: Float32Array[] = [];
 
+  // buffers posted to the worklet and not yet back, and how many of those the silent clock wrote off. The worklet
+  // plays and returns in order, so the written-off ones are always the first to come back, and are dropped then
+  protected workletHeld = 0;
+  protected workletStale = 0;
+
+  // the audio device cannot be used (see setSilentClock): filled buffers stay here instead, each due back when it would
+  // have finished playing, so emulation keeps the worklet's pace without its clock
+  protected silentClock = false;
+  protected readonly silentQueue: { buffer: Float32Array, due: number }[] = [];
+  protected silentPlayhead = 0; // performance.now() at which the last queued buffer is done playing
+  protected silentTimer: ReturnType<typeof setTimeout> | undefined;
+
   protected emulating = false;
 
   protected speed = 1;
@@ -410,7 +422,7 @@ class Worker {
   async bootstrap(bootstrap: Bootstrap): Promise<void> {
     this.audioPort = bootstrap.audioPort;
     this.audioPort.onmessage = event =>
-      this.onAudioBuffersReturned(event.data);
+      this.onWorkletBuffersReturned(event.data);
 
     for (let i = 0; i < VB_AUDIO_BUFFER_COUNT; i++) {
       this.audioQueue.push(new Float32Array(MIX_BUFFER_LENGTH));
@@ -494,6 +506,8 @@ class Worker {
         return this.loadState(params as Params<'loadState'>);
       case 'setSpeed':
         return this.setSpeed(params as Params<'setSpeed'>);
+      case 'setSilentClock':
+        return this.setSilentClock(params as Params<'setSilentClock'>);
       case 'setStereoDepth':
         return this.setStereoDepth(params as Params<'setStereoDepth'>);
       case 'setColumnGeometry':
@@ -899,6 +913,15 @@ class Worker {
   // so it lands after everything stale and before anything fresh
   protected flushAudio(): void {
     this.audioPort.postMessage({ flush: true });
+    // what the silent clock holds is as stale, and comes back at once as the worklet's would
+    if (this.silentQueue.length > 0) {
+      const now = performance.now();
+      for (const entry of this.silentQueue) {
+        entry.due = now;
+      }
+      this.silentPlayhead = now;
+      this.armSilentTimer();
+    }
   }
 
   protected setKeys(params: Params<'setKeys'>): void {
@@ -3280,6 +3303,74 @@ class Worker {
       Math.max(0, Math.floor(params.before ?? 0)));
   }
 
+  protected onWorkletBuffersReturned(buffers: ArrayBuffer[]): void {
+    this.workletHeld -= buffers.length;
+    const stale = Math.min(this.workletStale, buffers.length);
+    this.workletStale -= stale;
+    if (stale < buffers.length) {
+      this.onAudioBuffersReturned(stale === 0 ? buffers : buffers.slice(stale));
+    }
+  }
+
+  /**
+   * For an audio device the page cannot open (a monitor's DisplayPort output that is asleep, say): its context never
+   * asks the worklet for samples, so the drive loop would never run. Buffers the worklet holds are written off and
+   * replaced, and filled ones are returned by a timer at the pace the worklet would have played them. Switched back
+   * once the device works: the buffers come home and go to the worklet again, behind a flush that sends any written-off
+   * ones back first.
+   */
+  protected setSilentClock(params: Params<'setSilentClock'>): void {
+    if (params.silent === this.silentClock) {
+      return;
+    }
+    this.silentClock = params.silent;
+    if (this.silentClock) {
+      const lost = this.workletHeld - this.workletStale;
+      this.workletStale = this.workletHeld;
+      for (let i = 0; i < lost; i++) {
+        this.audioQueue.push(new Float32Array(MIX_BUFFER_LENGTH));
+      }
+      this.audioPort.postMessage({ flush: true });
+      this.silentPlayhead = performance.now();
+    } else {
+      if (this.silentTimer !== undefined) {
+        clearTimeout(this.silentTimer);
+        this.silentTimer = undefined;
+      }
+      for (const { buffer } of this.silentQueue.splice(0)) {
+        this.audioQueue.push(buffer);
+      }
+    }
+    this.drive();
+  }
+
+  // in place of the worklet: a buffer starts once the one before it is done, or now after an underrun
+  protected playSilently(buffer: Float32Array): void {
+    const now = performance.now();
+    this.silentPlayhead = Math.max(this.silentPlayhead, now) + Worker.BUFFER_WALL_MS;
+    this.silentQueue.push({ buffer, due: this.silentPlayhead });
+    this.armSilentTimer();
+  }
+
+  protected armSilentTimer(): void {
+    if (this.silentTimer !== undefined || this.silentQueue.length === 0) {
+      return;
+    }
+    const wait = Math.max(0, this.silentQueue[0].due - performance.now());
+    this.silentTimer = setTimeout(() => {
+      this.silentTimer = undefined;
+      const now = performance.now();
+      const done: ArrayBuffer[] = [];
+      while (this.silentQueue.length > 0 && this.silentQueue[0].due <= now) {
+        done.push(this.silentQueue.shift()!.buffer.buffer as ArrayBuffer);
+      }
+      if (done.length > 0) {
+        this.onAudioBuffersReturned(done);
+      }
+      this.armSilentTimer();
+    }, wait);
+  }
+
   protected onAudioBuffersReturned(buffers: ArrayBuffer[]): void {
     const started = performance.now();
     // the queue running dry means we could not keep up, so whatever frame is staged is the freshest one we have
@@ -3437,7 +3528,12 @@ class Worker {
     } else {
       buffer.fill(0);
     }
-    this.audioPort.postMessage(buffer.buffer, [buffer.buffer]);
+    if (this.silentClock) {
+      this.playSilently(buffer);
+    } else {
+      this.workletHeld++;
+      this.audioPort.postMessage(buffer.buffer, [buffer.buffer]);
+    }
 
     // present once the backlog is down to a single buffer, where the staged frame lines up with what is about to be heard
     if (this.audioQueue.length === 1) {

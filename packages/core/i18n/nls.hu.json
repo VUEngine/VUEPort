@@ -7819,6 +7819,7 @@
             "title": "Hálózati megosztások"
         },
         "state": {
+            "audioOutputBack": "A hang visszatért.",
             "cancel": "Mégse",
             "clickToPlay": "Kattints a játékhoz",
             "close": "Bezárás",
@@ -7831,6 +7832,7 @@
             "lowPower": "Alacsony töltöttség",
             "mute": "Némítás",
             "muted": "Némítva",
+            "noAudioOutput": "A hangkimenetet nem sikerült megnyitni, ezért a játék hang nélkül fut. A hang visszatér, amint egy hangkimenet újra működik.",
             "none": "Ennek a játéknak nincs betölthető mentett állapota.",
             "pause": "Szünet",
             "paused": "Szüneteltetve",

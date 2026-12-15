@@ -1270,6 +1270,17 @@ export class WebEmulator implements EmulatorHost, EmulatorInputHost, EmulatorTim
         this.update();
     }
 
+    protected onSilentOutputChanged(silent: boolean): void {
+        if (silent) {
+            this.notifications.warn(nls.localize(
+                'vueport/state/noAudioOutput',
+                'The audio output could not be opened, so the game runs without sound. Sound returns \
+once an audio output works again.'));
+        } else {
+            this.notifications.info(nls.localize('vueport/state/audioOutputBack', 'Sound is back.'));
+        }
+    }
+
     // EmulatorInputHost
 
     isAcceptingInput(): boolean {
@@ -3171,6 +3182,7 @@ export class WebEmulator implements EmulatorHost, EmulatorInputHost, EmulatorTim
             markLoadTrace('setHardwareMode');
             this.toDispose.push(session.core.onError(message => this.onError(message)));
             this.toDispose.push(session.core.onStalled(() => this.onStalled()));
+            this.toDispose.push(session.core.onDidChangeSilentOutput(silent => this.onSilentOutputChanged(silent)));
             // a breakpoint suspends the machine underneath everything, so the pause state has to follow rather than
             // be told
             this.toDispose.push(session.core.onStopped(() => {

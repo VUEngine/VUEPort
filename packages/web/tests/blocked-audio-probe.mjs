@@ -115,6 +115,13 @@ await page.evaluateOnNewDocument(() => {
     for (const type of ['pointerdown', 'keydown', 'touchstart']) {
         window.addEventListener(type, release, true);
     }
+    // Puppeteer runs every evaluate as a user gesture, so the page would count as clicked by the probe's own queries
+    // and the emulator would take the still clock for a dead device (goSilent in vb-core.ts). Only the input events
+    // count here, as in a real window
+    Object.defineProperty(navigator, 'userActivation', {
+        configurable: true,
+        value: { get hasBeenActive() { return allowed; }, get isActive() { return false; } },
+    });
     AudioContext.prototype.resume = function resume() {
         window.__resumeCalls++;
         if (allowed) {

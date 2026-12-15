@@ -7819,6 +7819,7 @@
             "title": "Condivisioni di rete"
         },
         "state": {
+            "audioOutputBack": "L'audio è tornato.",
             "cancel": "Annulla",
             "clickToPlay": "Fai clic per giocare",
             "close": "Chiudi",
@@ -7831,6 +7832,7 @@
             "lowPower": "Batteria scarica",
             "mute": "Disattiva audio",
             "muted": "Audio disattivato",
+            "noAudioOutput": "Non è stato possibile aprire l'uscita audio, quindi il gioco funziona senza audio. L'audio tornerà non appena un'uscita audio funzionerà di nuovo.",
             "none": "Questo gioco non ha stati salvati da caricare.",
             "pause": "Pausa",
             "paused": "In pausa",

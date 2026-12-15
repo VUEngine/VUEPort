@@ -29,8 +29,14 @@ class FakeAudioContext {
         this.state = 'suspended';
         this.wedged = false;
         this.calls = [];
-        this.currentTime = 0;
+        this.stoppedAt = 0;
     }
+    // moves while running, as a real one's does: a clock that stands still in a running graph reads as a dead device
+    // (goSilent in vb-core.ts)
+    get currentTime() {
+        return this.state === 'running' ? performance.now() / 1000 : this.stoppedAt;
+    }
+    addEventListener() { }
     resume() {
         this.calls.push('resume');
         return delay(this.latency).then(() => { this.state = 'running'; });
@@ -40,7 +46,10 @@ class FakeAudioContext {
         if (this.wedged) {
             return new Promise(() => { });
         }
-        return delay(this.latency).then(() => { this.state = 'suspended'; });
+        return delay(this.latency).then(() => {
+            this.stoppedAt = this.currentTime;
+            this.state = 'suspended';
+        });
     }
     close() { }
 }

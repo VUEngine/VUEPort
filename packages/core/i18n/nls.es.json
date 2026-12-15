@@ -7819,6 +7819,7 @@
             "title": "Compartidos en red"
         },
         "state": {
+            "audioOutputBack": "El sonido ha vuelto.",
             "cancel": "Cancelar",
             "clickToPlay": "Haz clic para jugar",
             "close": "Cerrar",
@@ -7831,6 +7832,7 @@
             "lowPower": "Batería baja",
             "mute": "Silenciar",
             "muted": "Silenciado",
+            "noAudioOutput": "No se pudo abrir la salida de audio, así que el juego se ejecuta sin sonido. El sonido volverá en cuanto una salida de audio vuelva a funcionar.",
             "none": "Este juego no tiene ningún estado guardado que cargar.",
             "pause": "Pausar",
             "paused": "En pausa",

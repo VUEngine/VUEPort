@@ -11,6 +11,7 @@ import { apiUrl, onDidChangeHomebrewApiBase } from './web-api-bases';
 
 export const PLANET_VB_URL = 'https://www.virtual-boy.com';
 export const VUEPORT_URL = 'https://www.vueport.net';
+export const VUEPORT_PLAY_URL = 'https://play.vueport.net/';
 export const VUENGINE_URL = 'https://www.vuengine.dev';
 export const HOMEBREW_INDEX_URL = `${PLANET_VB_URL}/homebrew/`;
 

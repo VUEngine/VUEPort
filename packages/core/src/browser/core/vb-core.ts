@@ -55,6 +55,12 @@ export interface CoreOptions {
 const delay = (ms: number): Promise<void> =>
     new Promise(resolve => setTimeout(resolve, ms));
 
+// whether the page has been clicked or typed in, so the autoplay policy no longer holds its audio back
+const hasBeenActive = (): boolean =>
+    (navigator as unknown as { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive ?? true;
+
+type AudioSink = string | { type: 'none' }; // '' is the system default, { type: 'none' } plays nowhere
+
 const VIDEO_FRAME_BYTES = VBC_FRAME_BYTES; // VBC RGB888, twice the legacy frame
 const VIDEO_TRANSFER_BUFFERS = 3;
 
@@ -98,6 +104,24 @@ export class Core implements Disposable {
 
     protected readonly onDidUnblockAudioEmitter = new Emitter<void>();
     readonly onDidUnblockAudio: Event<void> = this.onDidUnblockAudioEmitter.event;
+
+    // the audio device could not be used, so the machine runs without sound: on an output-less sink where the browser
+    // offers one, which keeps the context's own clock, otherwise on the worker's silent clock. See goSilent
+    protected silentSink = false;
+    protected silentClock = false;
+    protected audioCheck: Promise<boolean> | undefined; // see checkAudioClock
+    protected audioRecovery: Promise<void> | undefined; // see tryRestoreAudio
+    protected restoreOnRun = false; // a device change arrived while paused, when the clock tells nothing
+    protected silentPoll: ReturnType<typeof setInterval> | undefined;
+    protected silentPollClock: number | undefined;
+    protected static readonly SILENT_POLL_MS = 1000;
+    protected readonly onDeviceChange = (): void => {
+        this.tryRestoreAudio().catch(() => undefined);
+    };
+
+    protected readonly onDidChangeSilentOutputEmitter = new Emitter<boolean>();
+    // true once the machine runs without sound for want of a working audio device, false when the sound is back
+    readonly onDidChangeSilentOutput: Event<boolean> = this.onDidChangeSilentOutputEmitter.event;
 
     protected readonly pending = new Map<number, {
         resolve: (result: unknown) => void,
@@ -184,9 +208,18 @@ export class Core implements Disposable {
                 this.resumeAudio();
             }
         };
+        this.audioContext.addEventListener('error', () => {
+            this.checkAudioClock().catch(() => undefined);
+        });
+        // a newly chosen output may work where the old one did not
+        navigator.mediaDevices?.addEventListener?.('devicechange', this.onDeviceChange);
         this.audioNode = audioNode;
         this.mainThreadVideo = mainThreadVideo;
         this.worker.onmessage = event => this.onWorkerMessage(event.data);
+    }
+
+    get silentOutput(): boolean {
+        return this.silentSink || this.silentClock;
     }
 
     static async create(options: CoreOptions): Promise<Core> {
@@ -475,6 +508,12 @@ export class Core implements Disposable {
         this.settleAudio();
         await this.request('run', {});
         this.traceAudioClock().catch(() => undefined);
+        if (this.restoreOnRun) {
+            this.restoreOnRun = false;
+            this.tryRestoreAudio().catch(() => undefined);
+        } else {
+            this.checkAudioClock().catch(() => undefined);
+        }
     }
 
     // TEMPORARY, see load-trace.ts: when the audio clock first moves, which is when the machine really starts
@@ -524,14 +563,142 @@ export class Core implements Disposable {
         }
     }
 
-    // blocked audio blocks the machine too, as the worklet clocks the drive loop. Asked of the clock, as Firefox reports
-    // `running` for a context the autoplay policy still holds back. Waits for the resume to settle (or `within`), then
-    // for the clock to have had a chance to move
-    async audioStillBlocked(within = 750): Promise<boolean> {
+    audioStillBlocked(): Promise<boolean> {
+        return this.checkAudioClock();
+    }
+
+    protected checkAudioClock(): Promise<boolean> {
+        this.audioCheck ??= this.testAudioClock()
+            .finally(() => { this.audioCheck = undefined; });
+        return this.audioCheck;
+    }
+
+    // A clock that stands still on a page already clicked is not the autoplay policy but the device. Chrome reports an
+    // error then, Firefox leaves resume() pending, and no gesture helps.
+    protected async testAudioClock(): Promise<boolean> {
+        if (this.silentOutput || this.audioRecovery || !this.audioWanted || this.disposed) {
+            return false;
+        }
+        if (!await this.clockStill()) {
+            return false;
+        }
+        if (this.silentOutput || this.audioRecovery || !this.audioWanted || this.disposed) {
+            return false;
+        }
+        if (!hasBeenActive()) {
+            return true; // armAudioUnlock waits for the gesture
+        }
+        await this.goSilent();
+        return false;
+    }
+
+    // Asked of the clock, as Firefox reports `running` for a context the autoplay policy still holds back. Waits for the
+    // resume to settle (or `within`), then for the clock to have had a chance to move
+    protected async clockStill(within = 750): Promise<boolean> {
         await Promise.race([this.audioResume ?? Promise.resolve(), delay(within)]);
         const before = this.audioContext.currentTime;
         await delay(250);
         return this.audioContext.currentTime === before;
+    }
+
+    /**
+     * Keeps the machine running without sound. Chrome can render the graph to no device at all, on a timer of its own,
+     * so the worklet keeps clocking emulation exactly as before; Firefox and Safari cannot, so the worker takes over
+     * the clock (setSilentClock in vb-protocol.ts). Either way the sound comes back by itself once a device works
+     * (tryRestoreAudio).
+     */
+    protected async goSilent(): Promise<void> {
+        if (await this.setSink({ type: 'none' })) {
+            if (!await this.clockStill()) {
+                this.silentSink = true;
+            } else {
+                await this.setSink('');
+            }
+        }
+        if (!this.silentSink) {
+            await this.request('setSilentClock', { silent: true });
+            this.silentClock = true;
+            this.silentPollClock = undefined;
+            this.silentPoll ??= setInterval(() => this.pollSilentClock(), Core.SILENT_POLL_MS);
+        }
+        this.onDidChangeSilentOutputEmitter.fire(true);
+    }
+
+    // the context keeps trying the device in the background (resume() pending in Firefox): once its clock moves, the
+    // device works. Nothing to learn while paused, as the context is suspended then
+    protected pollSilentClock(): void {
+        const clock = this.audioContext.currentTime;
+        const moved = this.silentPollClock !== undefined && clock !== this.silentPollClock;
+        this.silentPollClock = clock;
+        if (moved && this.audioWanted) {
+            this.tryRestoreAudio().catch(() => undefined);
+        }
+    }
+
+    protected tryRestoreAudio(): Promise<void> {
+        this.audioRecovery ??= this.restoreAudio()
+            .finally(() => { this.audioRecovery = undefined; });
+        return this.audioRecovery;
+    }
+
+    protected async restoreAudio(): Promise<void> {
+        if (!this.silentOutput || this.disposed) {
+            return;
+        }
+        if (!this.audioWanted) {
+            this.restoreOnRun = true;
+            return;
+        }
+        this.audioResume = this.audioContext.resume().catch(() => undefined);
+        if (this.silentSink) {
+            // the only way to learn whether the default device works is to play to it
+            if (!await this.setSink('')) {
+                return;
+            }
+            if (await this.clockStill()) {
+                await this.setSink({ type: 'none' });
+                return;
+            }
+            this.silentSink = false;
+        } else {
+            if (await this.clockStill()) {
+                return;
+            }
+            await this.request('setSilentClock', { silent: false });
+            this.silentClock = false;
+            this.stopSilentPoll();
+        }
+        this.onDidChangeSilentOutputEmitter.fire(false);
+    }
+
+    protected stopSilentPoll(): void {
+        if (this.silentPoll !== undefined) {
+            clearInterval(this.silentPoll);
+            this.silentPoll = undefined;
+        }
+    }
+
+    // false where the browser has no setSinkId on an AudioContext (Firefox, Safari), or the switch failed or hung
+    protected async setSink(sink: AudioSink): Promise<boolean> {
+        const context = this.audioContext as unknown as { setSinkId?(sink: AudioSink): Promise<void> };
+        if (typeof context.setSinkId !== 'function') {
+            return false;
+        }
+        try {
+            const settled = await Promise.race([
+                context.setSinkId(sink).then(() => true),
+                delay(Core.AUDIO_TRANSITION_TIMEOUT_MS).then(() => false),
+            ]);
+            if (!settled) {
+                return false;
+            }
+        } catch {
+            return false;
+        }
+        if (this.audioWanted) {
+            this.audioResume = this.audioContext.resume().catch(() => undefined);
+        }
+        return true;
     }
 
     // for a host that knows of a gesture the page's listeners cannot hear (a headset trigger), which counts like a
@@ -549,7 +716,7 @@ export class Core implements Disposable {
     // context can keep reporting `running` with a frozen clock. resume() does nothing then, but a suspend first makes
     // the browser open the output afresh. Says whether it had to
     async restartStalledAudio(): Promise<boolean> {
-        if (!this.audioWanted || this.disposed || !await this.audioStillBlocked()) {
+        if (!this.audioWanted || this.disposed || this.silentClock || !await this.clockStill()) {
             return false;
         }
         if (!this.audioWanted || this.disposed) {
@@ -571,11 +738,26 @@ export class Core implements Disposable {
         if (this.audioUnlock) {
             return;
         }
+        // the machine counts as unblocked once its clock moves, or once it runs without sound, not when resume()
+        // settles: Chrome settles it for a device that never plays. A check already running measured before the
+        // gesture, so a fresh one follows it
         const unlock = (): void => {
-            this.audioContext.resume()
-                .then(() => this.onDidUnblockAudioEmitter.fire())
-                .catch(() => undefined);
             this.disarmAudioUnlock();
+            this.audioResume = this.audioContext.resume().catch(() => undefined);
+            if (this.silentOutput) {
+                this.tryRestoreAudio().catch(() => undefined);
+                return;
+            }
+            (this.audioCheck ?? Promise.resolve(false))
+                .then(() => this.checkAudioClock())
+                .then(blocked => {
+                    if (!blocked) {
+                        this.onDidUnblockAudioEmitter.fire();
+                    } else if (this.audioWanted && !this.disposed) {
+                        this.armAudioUnlock();
+                    }
+                })
+                .catch(() => undefined);
         };
         // captured, so a handler that stops propagation (the emulator's own key handling) cannot swallow it
         const types = ['pointerdown', 'keydown', 'touchstart'] as const;
@@ -792,6 +974,8 @@ export class Core implements Disposable {
         }
         this.pending.clear();
         this.disarmAudioUnlock();
+        this.stopSilentPoll();
+        navigator.mediaDevices?.removeEventListener?.('devicechange', this.onDeviceChange);
         for (const sim of [...this.mainThreadRenderers.keys()]) {
             this.detachCanvas(sim);
         }
@@ -801,6 +985,7 @@ export class Core implements Disposable {
         this.worker.terminate();
         this.audioContext.close();
         this.onDidUnblockAudioEmitter.dispose();
+        this.onDidChangeSilentOutputEmitter.dispose();
         this.onErrorEmitter.dispose();
         this.onTerminalEmitter.dispose();
         this.onLinkEmitter.dispose();

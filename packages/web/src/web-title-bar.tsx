@@ -20,7 +20,7 @@ import {
     windowChrome,
 } from './desktop-bridge';
 import { WebEmulator } from './web-emulator';
-import { VUEPORT_URL } from './web-homebrew';
+import { VUEPORT_PLAY_URL } from './web-homebrew';
 import { cachedRom, lookupRom } from './web-planet-vb';
 import { onDidChangeUpdateState, pendingRelease } from './desktop-update';
 
@@ -185,7 +185,7 @@ export default function WebTitleBar(props: { emulator: WebEmulator }): React.JSX
         ? logoImage
         : <a
             className='vp-titlebar-logo-link'
-            href={VUEPORT_URL}
+            href={VUEPORT_PLAY_URL}
             rel='noopener noreferrer'
         >
             {logoImage}

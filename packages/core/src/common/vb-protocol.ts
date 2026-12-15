@@ -179,6 +179,9 @@ export interface CoreCommands {
     };
     // 1 is real time, above fast forwards, below is slow motion; applies to the whole session
     setSpeed: { params: { speed: number }; result: void };
+    // clocks emulation by a timer instead of the audio worklet, for an audio device that cannot be opened; nothing is
+    // heard meanwhile. Off again once the device works (see Core.goSilent)
+    setSilentClock: { params: { silent: boolean }; result: void };
     // stereo parallax in percent, 0 to 200: 100 is the real console, 0 shows both eyes the same picture. Scales the
     // parallax of worlds and objects as the VIP draws them, from the next frame; applies to the whole session, link
     // mirrors included, and survives loading a state

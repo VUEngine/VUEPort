@@ -7819,6 +7819,7 @@
             "title": "Sdílení v síti"
         },
         "state": {
+            "audioOutputBack": "Zvuk je zpět.",
             "cancel": "Zrušit",
             "clickToPlay": "Kliknutím spustíte",
             "close": "Zavřít",
@@ -7831,6 +7832,7 @@
             "lowPower": "Slabá baterie",
             "mute": "Ztlumit",
             "muted": "Ztlumeno",
+            "noAudioOutput": "Zvukový výstup se nepodařilo otevřít, takže hra běží bez zvuku. Zvuk se vrátí, jakmile bude zvukový výstup znovu fungovat.",
             "none": "Tato hra nemá žádný uložený stav k načtení.",
             "pause": "Pozastavit",
             "paused": "Pozastaveno",

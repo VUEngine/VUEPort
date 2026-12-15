@@ -7819,6 +7819,7 @@
             "title": "Partilhas na rede"
         },
         "state": {
+            "audioOutputBack": "O som voltou.",
             "cancel": "Cancelar",
             "clickToPlay": "Clicar para jogar",
             "close": "Fechar",
@@ -7831,6 +7832,7 @@
             "lowPower": "Bateria fraca",
             "mute": "Desativar som",
             "muted": "Sem som",
+            "noAudioOutput": "Não foi possível abrir a saída de áudio, pelo que o jogo está a correr sem som. O som regressa assim que uma saída de áudio voltar a funcionar.",
             "none": "Este jogo não tem nenhum estado guardado para carregar.",
             "pause": "Pausa",
             "paused": "Em pausa",

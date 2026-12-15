@@ -7819,6 +7819,7 @@
       "title": "Network Shares"
     },
     "state": {
+      "audioOutputBack": "Sound is back.",
       "cancel": "Cancel",
       "clickToPlay": "Click to play",
       "close": "Close",
@@ -7831,6 +7832,7 @@
       "lowPower": "Low power",
       "mute": "Mute",
       "muted": "Muted",
+      "noAudioOutput": "The audio output could not be opened, so the game runs without sound. Sound returns once an audio output works again.",
       "none": "This game has no save state to load.",
       "pause": "Pause",
       "paused": "Paused",

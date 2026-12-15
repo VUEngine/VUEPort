@@ -7819,6 +7819,7 @@
             "title": "网络共享"
         },
         "state": {
+            "audioOutputBack": "声音已恢复。",
             "cancel": "取消",
             "clickToPlay": "点击开始游戏",
             "close": "关闭",
@@ -7831,6 +7832,7 @@
             "lowPower": "低电量",
             "mute": "静音",
             "muted": "已静音",
+            "noAudioOutput": "无法打开音频输出，游戏将在无声状态下运行。音频输出恢复正常后，声音会自动恢复。",
             "none": "此游戏没有可读取的即时存档。",
             "pause": "暂停",
             "paused": "已暂停",
