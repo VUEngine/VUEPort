@@ -7032,6 +7032,10 @@
                 "max-starting-health": {
                     "description": "Повышает начальное здоровье до 5. Можно совмещать с патчем «Двойной предел здоровья».",
                     "name": "Максимальное начальное здоровье"
+                },
+                "rumble": {
+                    "description": "Добавляет в Insmouse no Yakata поддержку Rumble Pack от RetroOnyx.",
+                    "name": "Поддержка Rumble Pack"
                 }
             },
             "jack-bros": {

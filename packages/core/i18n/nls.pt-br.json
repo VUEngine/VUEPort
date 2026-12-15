@@ -7032,6 +7032,10 @@
                 "max-starting-health": {
                     "description": "Aumenta a vida inicial para 5. Pode ser combinado com Limite de vida dobrado.",
                     "name": "Vida inicial máxima"
+                },
+                "rumble": {
+                    "description": "Adiciona suporte ao Rumble Pack da RetroOnyx a Insmouse no Yakata.",
+                    "name": "Suporte a Rumble Pack"
                 }
             },
             "jack-bros": {

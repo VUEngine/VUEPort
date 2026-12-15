@@ -7032,6 +7032,10 @@
                 "max-starting-health": {
                     "description": "Erhöht die Startgesundheit auf 5. Kombinierbar mit Doppeltes Gesundheitslimit.",
                     "name": "Maximale Startgesundheit"
+                },
+                "rumble": {
+                    "description": "Fügt Insmouse no Yakata Unterstützung für das Rumble Pack von RetroOnyx hinzu.",
+                    "name": "Rumble-Pack-Unterstützung"
                 }
             },
             "jack-bros": {

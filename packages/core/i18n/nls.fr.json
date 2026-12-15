@@ -7032,6 +7032,10 @@
                 "max-starting-health": {
                     "description": "Porte la santé de départ à 5. Peut être combiné avec Limite de santé doublée.",
                     "name": "Santé de départ maximale"
+                },
+                "rumble": {
+                    "description": "Ajoute la prise en charge du Rumble Pack de RetroOnyx à Insmouse no Yakata.",
+                    "name": "Prise en charge du Rumble Pack"
                 }
             },
             "jack-bros": {

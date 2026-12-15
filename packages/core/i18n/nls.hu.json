@@ -7032,6 +7032,10 @@
                 "max-starting-health": {
                     "description": "5-re emeli a kezdő életerőt. Kombinálható a „Kétszeres életerőkorlát” folttal.",
                     "name": "Maximális kezdő életerő"
+                },
+                "rumble": {
+                    "description": "RetroOnyx Rumble Pack-támogatást ad a(z) Insmouse no Yakata játékhoz.",
+                    "name": "Rumble Pack-támogatás"
                 }
             },
             "jack-bros": {

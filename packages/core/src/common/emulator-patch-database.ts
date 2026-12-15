@@ -459,6 +459,16 @@ levels with new ones.',
                 description: 'A level hack replacing all of \
 the game\'s levels with ones resembling characters from the Mario universe.',
             },
+            {
+                id: 'insmouse-no-yakata/rumble',
+                name: 'Rumble Pack Support',
+                fileName: 'rumble.ips',
+                format: 'ips',
+                file: 'patches/insmouse-no-yakata/rumble.ips',
+                type: 'enhancement',
+                author: 'Srimok',
+                description: 'Adds RetroOnyx Rumble Pack support to Insmouse no Yakata.',
+            },
         ],
     },
     {

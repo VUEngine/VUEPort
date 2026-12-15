@@ -7032,6 +7032,10 @@
                 "max-starting-health": {
                     "description": "Podnosi początkowe zdrowie do 5. Można łączyć z łatką „Podwójny limit zdrowia”.",
                     "name": "Maksymalne zdrowie początkowe"
+                },
+                "rumble": {
+                    "description": "Dodaje do gry Insmouse no Yakata obsługę Rumble Packa od RetroOnyx.",
+                    "name": "Obsługa Rumble Packa"
                 }
             },
             "jack-bros": {

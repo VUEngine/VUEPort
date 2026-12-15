@@ -7032,6 +7032,10 @@
                 "max-starting-health": {
                     "description": "将初始体力提高到 5。可与“体力上限翻倍”同时使用。",
                     "name": "初始体力最大"
+                },
+                "rumble": {
+                    "description": "为 Insmouse no Yakata 新增 RetroOnyx Rumble Pack 支持。",
+                    "name": "Rumble Pack 支持"
                 }
             },
             "jack-bros": {
